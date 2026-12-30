@@ -2,10 +2,6 @@
 
 (local {: vim} _G)
 
-(lambda wk-icon [icon-str color]
-  {:icon icon-str
-   : color})
-
 (lambda prompt-or-abort [opts action]
   (let [{: nil?} (require :nfnl.core)]
     (vim.ui.input opts 
@@ -41,7 +37,8 @@
 
 (lambda get-keys [opts]
   (let [{: org-group
-         : org-key} (require :superorg.helpers.wk)
+         : org-key
+         : wk-icon} (require :superorg.helpers.wk)
         {: org_set_property_prompt} (require :superorg.org_extensions.property)]
     [(org-group :p :org-properties (wk-icon (icon 󰐕) :yellow))
      (org-key :pi :org-prop-set org_set_property_prompt (wk-icon (icon 󰐕) :azure))
@@ -67,7 +64,7 @@
      :callback
      (fn [args]
        (let [wk (require :which-key)
-             {: to_buffer_bindings} (require :superorg.helpers.which-key)
+             {: to_buffer_bindings} (require :superorg.helpers.wk)
              keys (get-keys)
              buffered-keys (to_buffer_bindings keys args.buf)]
          (wk.add buffered-keys)))}))

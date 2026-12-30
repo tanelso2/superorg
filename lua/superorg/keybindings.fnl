@@ -65,7 +65,7 @@
      (fn [args]
        (let [wk (require :which-key)
              {: to_buffer_bindings} (require :superorg.helpers.wk)
-             keys (get-keys)
+             keys (get-keys opts)
              buffered-keys (to_buffer_bindings keys args.buf)]
          (wk.add buffered-keys)))}))
 

@@ -96,7 +96,7 @@ local function setup_keybindings(opts)
     local wk = require("which-key")
     local _let_24_ = require("superorg.helpers.wk")
     local to_buffer_bindings = _let_24_.to_buffer_bindings
-    local keys = get_keys()
+    local keys = get_keys(opts)
     local buffered_keys = to_buffer_bindings(keys, args.buf)
     return wk.add(buffered_keys)
   end

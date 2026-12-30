@@ -1,11 +1,17 @@
+(import-macros {: mixed-table} :macros)
+
 (lambda wk-key [keys desc action icon]
-  {0 keys
-   1 action
-   : desc
-   : icon})
+  (mixed-table [keys action]
+   {: desc
+    : icon}))
 
 (lambda wk-group [keys name icon ?opts]
-  (vim.tbl_extend :force {0 keys :group name : icon} (or ?opts {})))
+  (let [group (mixed-table [keys]
+                {:group name
+                 : icon})]
+    (if ?opts
+      (vim.tbl_extend :force group ?opts)
+      group)))
 
 (lambda wk-icon [icon-str color]
   {:icon icon-str

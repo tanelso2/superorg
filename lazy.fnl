@@ -27,4 +27,5 @@
                      ;; TODO: Recursive dependencies???
                      :dependencies [plugins.orgmode]})
                   (mixed-table [plugins.orgsidian]
-                    {:config false})]})
+                    {:config false
+                     :dependencies [plugins.orgmode plugins.obsidian]})]})

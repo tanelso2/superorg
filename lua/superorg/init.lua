@@ -15,10 +15,13 @@ local function setup(opts)
   local opts__3eorg_roam_opts = _let_3_["opts->org-roam-opts"]
   local _let_4_ = require("superorg.superagenda")
   local opts__3eorg_super_agenda_opts = _let_4_["opts->org-super-agenda-opts"]
-  local _local_5_ = require("superorg.orgmode")
-  local org_opts = _local_5_["org-opts"]
-  local _local_6_ = require("superorg.keybindings")
-  local setup_keybindings = _local_6_["setup-keybindings"]
+  local _let_5_ = require("superorg.config")
+  local set_prefix = _let_5_.set_prefix
+  local _let_6_ = require("superorg.keybindings")
+  local setup_keybindings = _let_6_["setup-keybindings"]
+  local _let_7_ = require("superorg.orgmode")
+  local orgmode_plugin_opts = _let_7_["orgmode-plugin-opts"]
+  local org_opts = orgmode_plugin_opts(opts)
   org_modern.setup({})
   orgmode.setup(org_opts)
   vim.lsp.enable("org")

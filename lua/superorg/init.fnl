@@ -16,11 +16,12 @@
         {: setup_colors} (require :superorg.colors)
         {: opts->orgsidian-opts} (require :superorg.orgsidian)
         {: opts->org-roam-opts} (require :superorg.org-roam)
-        {: opts->org-super-agenda-opts} (require :superorg.superagenda)]
+        {: opts->org-super-agenda-opts} (require :superorg.superagenda)
+        {: set_prefix} (require :superorg.config)
+        {: setup-keybindings} (require :superorg.keybindings)
+        {: orgmode-plugin-opts} (require :superorg.orgmode)
+        org-opts (orgmode-plugin-opts opts)]
     ; TODO:
-    (local {: org-opts} (require :superorg.orgmode))
-    ; TODO:
-    (local {: setup-keybindings} (require :superorg.keybindings))
     ;; We don't need to explicitly call setup here, we don't disable the config for this plugin
     (org-modern.setup {})
     (orgmode.setup org-opts)

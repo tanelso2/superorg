@@ -162,7 +162,7 @@ end
 ---@return number total_cost
 ---@return number cart_cost
 local function sum_costs_for_hl(hl)
-	local title = hl:get_title()
+	-- local title = hl:get_title()
 	-- vim.notify("Processing headline with title '" .. title .. "'")
 	local self_cost = get_property_as_number(hl, COST_KEY)
 	local total_cost = self_cost
@@ -195,31 +195,4 @@ function OrgApiHeadline:sum_costs()
 			hl:set_property(TOTAL_COST_KEY, tostring(total_cost))
 		end
 	end)
-	--
-	-- local self_cost = tonumber(self:get_property(COST_KEY)) or 0
-	-- local total_cost = self_cost
-	-- local cart_cost = 0
-	-- for _, child in ipairs(self.headlines) do
-	--   vim.notify("Headline with title '" .. child.title .. "' is being processed.", vim.log.levels.DEBUG)
-	--   child:sum_costs()
-	--   self:reload()
-	--   child:reload()
-	--   local child_cost = tonumber(child:get_property(COST_KEY)) or 0
-	--   local child_total = tonumber(child:get_property(TOTAL_COST_KEY)) or 0
-	--   local child_cart = tonumber(child:get_property(CART_COST_KEY)) or 0
-	--   vim.notify(
-	--     "child_total = " .. child_total .. "\nchild_cart = " .. child_cart .. "\nchild_cost = " .. child_cost,
-	--     vim.log.levels.DEBUG
-	--   )
-	--   total_cost = total_cost + child_total
-	--   cart_cost = cart_cost + child_cart
-	-- end
-	-- vim.notify("Setting " .. TOTAL_COST_KEY .. " to " .. total_cost, vim.log.levels.DEBUG)
-	-- self:set_property(TOTAL_COST_KEY, tostring(total_cost))
-	-- -- If this item is included in the cart, everything in the total goes into the cart cost
-	-- if self:has_tag("cart") then
-	--   cart_cost = total_cost
-	-- end
-	-- vim.notify("Setting " .. CART_COST_KEY .. " to " .. cart_cost, vim.log.levels.DEBUG)
-	-- self:set_property(CART_COST_KEY, tostring(cart_cost))
 end

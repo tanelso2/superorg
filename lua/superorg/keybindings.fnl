@@ -64,10 +64,10 @@
      :callback
      (fn [args]
        (let [wk (require :which-key)
-             {: to_buffer_bindings} (require :superorg.helpers.wk)
+             {: to-buffer-bindings} (require :superorg.helpers.wk)
              keys (get-keys opts)
              notify (require :nfnl.notify)
-             buffered-keys (to_buffer_bindings keys args.buf)]
+             buffered-keys (to-buffer-bindings keys args.buf)]
          (notify.info buffered-keys)
          (wk.add buffered-keys)))}))
 

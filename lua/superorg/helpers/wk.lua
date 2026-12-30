@@ -104,15 +104,9 @@ local function to_buffer_bindings(bindings, buf)
     _G.error("Missing argument bindings on lua/superorg/helpers/wk.fnl:30", 2)
   else
   end
-  local ret
-  
-      vim.iter(bindings)
-      :map(function(k)
-        return vim.tbl_extend("force", k, { buffer = buf })
-      end)
-      :totable()
-  ret = nil
-  return ret
+  local _let_23_ = require("superorg.helpers.bindings")
+  local to_buffer_bindings0 = _let_23_.to_buffer_bindings
+  return to_buffer_bindings0(bindings, buf)
 end
 local wk_key0 = wk_key
 local wk_group0 = wk_group

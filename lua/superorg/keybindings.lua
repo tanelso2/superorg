@@ -95,7 +95,7 @@ local function setup_keybindings(opts)
   local function _23_(args)
     local wk = require("which-key")
     local _let_24_ = require("superorg.helpers.wk")
-    local to_buffer_bindings = _let_24_.to_buffer_bindings
+    local to_buffer_bindings = _let_24_["to-buffer-bindings"]
     local keys = get_keys(opts)
     local notify = require("nfnl.notify")
     local buffered_keys = to_buffer_bindings(keys, args.buf)

@@ -28,14 +28,8 @@
     (wk-group k name icon ?opts)))
 
 (lambda to-buffer-bindings [bindings buf]
-  ;; TODO: Convert this into real Fennel or find a Lua file to stick it in
-  (let [ret (lua "
-    vim.iter(bindings)
-    :map(function(k)
-      return vim.tbl_extend(\"force\", k, { buffer = buf })
-    end)
-    :totable()")]
-    ret))
+  (let [{: to_buffer_bindings} (require :superorg.helpers.bindings)]
+    (to_buffer_bindings bindings buf)))
 
 ;; Easier names for calling from Lua
 (local wk_key wk-key)

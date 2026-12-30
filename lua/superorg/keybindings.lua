@@ -97,7 +97,9 @@ local function setup_keybindings(opts)
     local _let_24_ = require("superorg.helpers.wk")
     local to_buffer_bindings = _let_24_.to_buffer_bindings
     local keys = get_keys(opts)
+    local notify = require("nfnl.notify")
     local buffered_keys = to_buffer_bindings(keys, args.buf)
+    notify.info(buffered_keys)
     return wk.add(buffered_keys)
   end
   return vim.api.nvim_create_autocmd("FileType", {pattern = "org", callback = _23_})

@@ -3,7 +3,6 @@ local vim = _G.vim
 local example_options = {todo_states = {todo = {}, done = {}}, color_scheme = "light-rainbow", workspaces = {Notes = "~/code/dotfiles/notes"}}
 local function setup(opts)
   local orgmode = require("orgmode")
-  local org_modern = require("org-modern")
   local org_roam = require("org-roam")
   local org_super_agenda = require("org-super-agenda")
   local orgsidian = require("orgsidian")
@@ -23,7 +22,6 @@ local function setup(opts)
   local orgmode_plugin_opts = _let_7_["orgmode-plugin-opts"]
   local org_opts = orgmode_plugin_opts(opts)
   set_prefix((opts.org_prefix or "<leader>o"))
-  org_modern.setup({})
   orgmode.setup(org_opts)
   vim.lsp.enable("org")
   setup_colors(opts.color_scheme)

@@ -9,7 +9,7 @@
 
 (fn setup [opts]
   (let [orgmode (require :orgmode)
-        org-modern (require :org-modern)
+        ;org-modern (require :org-modern)
         org-roam (require :org-roam)
         org-super-agenda (require :org-super-agenda)
         orgsidian (require :orgsidian)
@@ -24,7 +24,7 @@
     ; TODO:
     ;; We don't need to explicitly call setup here, we don't disable the config for this plugin
     (set_prefix (or opts.org_prefix "<leader>o"))
-    (org-modern.setup {})
+    ;(org-modern.setup {})
     (orgmode.setup org-opts)
     (vim.lsp.enable "org")
     (setup_colors opts.color_scheme)

@@ -2,7 +2,8 @@
                :macros)
 
 (local plugins
-  {:orgmode "nvim-orgmode/orgmode"
+  {:nfnl "Olical/nfnl"
+   :orgmode "nvim-orgmode/orgmode"
    :org-roam "chipsenkbeil/org-roam.nvim"
    :org-super-agenda "hamidi-dev/org-super-agenda.nvim"
    :org-modern "danilshvalov/org-modern.nvim"
@@ -11,7 +12,8 @@
    :superorg "tanelso2/superorg"})
 
 (mixed-table [plugins.superorg]
-  {:dependencies [(mixed-table [plugins.orgmode]
+  {:dependencies [plugins.nfnl ; Just needed for some helper fennel functions
+                  (mixed-table [plugins.orgmode]
                     {:event :VeryLazy
                      :ft [:org]
                      :dependencies [plugins.org-modern

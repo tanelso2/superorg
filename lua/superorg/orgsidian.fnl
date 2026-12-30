@@ -3,7 +3,7 @@
       (os.date "%Y-%m-%d-%H-%M-%S")))
 
 
-(lambda opts->orgsidian-opts [opts]
+(lambda opts->orgsidian-opts [opts org-opts]
   (let [defaults {:obsidian {:legacy_commands false
                              :note_id_func title-or-current-datetime}     
                   :formatter {:format_on_save true}
@@ -14,7 +14,7 @@
                   ; TODO: Actually pass the correct thing once this is figured out elsewhere
                   ; TODO: Do we need this if we are calling orgmode setup ourselves? 
                   ; My guess is probably yes.
-                  :orgmode {}}]
-     (_G.vim.tbl_extend :force defaults opts.orgsidian_maybe)))
+                  :orgmode org-opts}]
+     (_G.vim.tbl_extend :force defaults opts.orgsidian_extra_opts)))
 
 {: opts->orgsidian-opts}

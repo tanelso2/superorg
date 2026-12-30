@@ -1,9 +1,6 @@
-(fn icon-str [icon]
+(fn icon [icon]
+  "Makes sure the fennel compiler doesn't mangle a Unicode character"
   `(lua nil ,(.. "\"" (view icon) "\"")))
-   
-(fn nf-icon [icon color]
-    `{:icon ,(icon-str icon)
-      :color ,color})
 
 (fn mixed-table [s t]
   (let [ret {}]
@@ -18,7 +15,6 @@
          mod# (require plugin#.main)]
       (mod#.setup ,opts)))
 
-{: nf-icon
- : icon-str
+{: icon
  : mixed-table   
  : lazy-default-config}

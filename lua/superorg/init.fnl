@@ -23,6 +23,7 @@
         org-opts (orgmode-plugin-opts opts)]
     ; TODO:
     ;; We don't need to explicitly call setup here, we don't disable the config for this plugin
+    (set_prefix (or opts.org_prefix "<leader>o"))
     (org-modern.setup {})
     (orgmode.setup org-opts)
     (vim.lsp.enable "org")
@@ -31,6 +32,6 @@
     (setup-keybindings)
     (org-roam.setup (opts->org-roam-opts opts))
     (org-super-agenda.setup (opts->org-super-agenda-opts opts))
-    (orgsidian.setup (opts->orgsidian-opts opts))))
+    (orgsidian.setup (opts->orgsidian-opts opts org-opts))))
 
 {: setup}

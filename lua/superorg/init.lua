@@ -22,6 +22,7 @@ local function setup(opts)
   local _let_7_ = require("superorg.orgmode")
   local orgmode_plugin_opts = _let_7_["orgmode-plugin-opts"]
   local org_opts = orgmode_plugin_opts(opts)
+  set_prefix((opts.org_prefix or "<leader>o"))
   org_modern.setup({})
   orgmode.setup(org_opts)
   vim.lsp.enable("org")
@@ -30,6 +31,6 @@ local function setup(opts)
   setup_keybindings()
   org_roam.setup(opts__3eorg_roam_opts(opts))
   org_super_agenda.setup(opts__3eorg_super_agenda_opts(opts))
-  return orgsidian.setup(opts__3eorgsidian_opts(opts))
+  return orgsidian.setup(opts__3eorgsidian_opts(opts, org_opts))
 end
 return {setup = setup}

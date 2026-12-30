@@ -29,9 +29,9 @@
     (vim.lsp.enable "org")
     (setup_colors opts.color_scheme)
     (require :superorg.org_extensions)
-    (setup-keybindings opts)
     (org-roam.setup (opts->org-roam-opts opts))
     (org-super-agenda.setup (opts->org-super-agenda-opts opts))
-    (orgsidian.setup (opts->orgsidian-opts opts org-opts))))
+    (orgsidian.setup (opts->orgsidian-opts opts org-opts))
+    (setup-keybindings opts)))
 
 {: setup}

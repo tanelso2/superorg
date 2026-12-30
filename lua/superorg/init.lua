@@ -26,9 +26,9 @@ local function setup(opts)
   vim.lsp.enable("org")
   setup_colors(opts.color_scheme)
   require("superorg.org_extensions")
-  setup_keybindings(opts)
   org_roam.setup(opts__3eorg_roam_opts(opts))
   org_super_agenda.setup(opts__3eorg_super_agenda_opts(opts))
-  return orgsidian.setup(opts__3eorgsidian_opts(opts, org_opts))
+  orgsidian.setup(opts__3eorgsidian_opts(opts, org_opts))
+  return setup_keybindings(opts)
 end
 return {setup = setup}

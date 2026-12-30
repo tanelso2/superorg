@@ -15,6 +15,6 @@
                   ; TODO: Do we need this if we are calling orgmode setup ourselves? 
                   ; My guess is probably yes.
                   :orgmode org-opts}]
-     (_G.vim.tbl_extend :force defaults opts.orgsidian_extra_opts)))
+     (_G.vim.tbl_extend :force defaults (or opts.orgsidian_extra_opts {}))))
 
 {: opts->orgsidian-opts}

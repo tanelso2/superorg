@@ -81,6 +81,6 @@ local function orgmode_plugin_opts(opts)
     _11_ = {}
   end
   managed_opts = {org_todo_keywords = states__3eorg_todo_keywords(todo_states), org_todo_keyword_faces = states__3eorg_todo_keyword_faces(todo_states), org_capture_templates = opts.capture_templates, org_default_notes_file = vim.fs.joinpath(primary_dir(opts), "TODO.org"), org_agenda_files = all_directories(opts.workspaces), mappings = {org = {org_set_tags_command = "<Leader>oti"}}, hyperlinks = {sources = opts.custom_hyperlinks}, ui = {input = {use_vim_ui = use_vim_ui}, menu = _11_}}
-  return vim.tbl_extend("force", default_opts, org_extra_options, managed_opts)
+  return vim.tbl_extend("force", default_opts, (org_extra_options or {}), managed_opts)
 end
 return {["orgmode-plugin-opts"] = orgmode_plugin_opts}

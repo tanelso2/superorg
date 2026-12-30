@@ -25,6 +25,6 @@ local function opts__3eorgsidian_opts(opts, org_opts)
     _3_ = tbl_21_
   end
   defaults = {obsidian = {note_id_func = title_or_current_datetime, legacy_commands = false}, formatter = {format_on_save = true}, vault = {workspaces = _3_}, orgmode = org_opts}
-  return _G.vim.tbl_extend("force", defaults, opts.orgsidian_extra_opts)
+  return _G.vim.tbl_extend("force", defaults, (opts.orgsidian_extra_opts or {}))
 end
 return {["opts->orgsidian-opts"] = opts__3eorgsidian_opts}

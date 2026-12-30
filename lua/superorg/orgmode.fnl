@@ -51,6 +51,6 @@
                                                        (: :new {})
                                                        (: :open data))))}
                                      {})}}]
-    (vim.tbl_extend :force default-opts org_extra_options managed-opts)))
+    (vim.tbl_extend :force default-opts (or org_extra_options {}) managed-opts)))
 
 {: orgmode-plugin-opts}
